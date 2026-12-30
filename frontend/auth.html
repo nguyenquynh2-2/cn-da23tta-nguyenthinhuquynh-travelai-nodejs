@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Xác thực tài khoản - Vĩnh Long TravelAI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-gray-50 flex items-center justify-center min-h-screen">
+
+    <div class="bg-white p-8 rounded-2xl shadow-sm border border-gray-100 w-full max-w-md">
+        <!-- Logo / Title -->
+        <div class="text-center mb-6">
+            <a href="index.html" class="inline-flex items-center space-x-2 text-emerald-600 font-bold text-xl mb-2">
+                <i class="fa-solid fa-compass"></i>
+                <span>Vĩnh Long TravelAI</span>
+            </a>
+            <h2 id="form-title" class="text-2xl font-bold text-gray-800">Đăng Nhập</h2>
+        </div>
+
+        <!-- Form Đăng Nhập / Đăng Ký -->
+        <form id="auth-form" autocomplete="off" novalidate class="space-y-4">
+            <div id="auth-feedback" class="hidden rounded-xl border px-4 py-3 text-sm font-medium" role="alert" aria-live="assertive"></div>
+            <div id="name-field" class="hidden">
+                <label class="block text-sm font-medium text-gray-700 mb-1" for="name">Họ và tên</label>
+                <input type="text" id="name" autocomplete="name" minlength="2" maxlength="100" aria-describedby="name-error" class="w-full px-4 py-2 border border-gray-200 rounded-xl focus:outline-none focus:border-emerald-500 text-sm" placeholder="Nguyễn Văn A">
+                <p id="name-error" class="hidden mt-1 text-xs text-rose-600" role="alert"></p>
+            </div>
+            <div>
+                <label class="block text-sm font-medium text-gray-700 mb-1" for="username">Tên đăng nhập</label>
+                <input type="text" id="username" autocomplete="off" readonly required minlength="3" maxlength="30" pattern="[A-Za-z0-9._\-]{3,30}" aria-describedby="username-hint username-error" class="w-full px-4 py-2 border border-gray-200 rounded-xl focus:outline-none focus:border-emerald-500 text-sm" placeholder="Ví dụ: quynh123">
+                <p id="username-hint" class="mt-1 text-xs text-gray-400">3–30 ký tự: chữ không dấu, số, dấu chấm, gạch dưới hoặc gạch ngang.</p>
+                <p id="username-error" class="hidden mt-1 text-xs text-rose-600" role="alert"></p>
+            </div>
+            <div id="email-field" class="hidden">
+                <label class="block text-sm font-medium text-gray-700 mb-1" for="email">Email</label>
+                <input type="email" id="email" autocomplete="email" maxlength="254" aria-describedby="email-hint email-error" class="w-full px-4 py-2 border border-gray-200 rounded-xl focus:outline-none focus:border-emerald-500 text-sm" placeholder="nhuquynh@gmail.com">
+                <p id="email-hint" class="mt-1 text-xs text-gray-400">Email có thể được nhiều tài khoản sử dụng.</p>
+                <p id="email-error" class="hidden mt-1 text-xs text-rose-600" role="alert"></p>
+            </div>
+            <div>
+                <label class="block text-sm font-medium text-gray-700 mb-1" for="password">Mật khẩu</label>
+                <input type="password" id="password" autocomplete="off" readonly required aria-describedby="password-error" class="w-full px-4 py-2 border border-gray-200 rounded-xl focus:outline-none focus:border-emerald-500 text-sm" placeholder="Tối thiểu 8 ký tự">
+                <p id="password-error" class="hidden mt-1 text-xs text-rose-600" role="alert"></p>
+            </div>
+
+            <div id="forgot-password-link" class="text-right">
+                <button id="show-forgot-password" type="button" class="text-sm font-semibold text-emerald-600 hover:underline">
+                    Quên mật khẩu?
+                </button>
+            </div>
+
+            <button type="submit" id="submit-btn" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-medium py-2.5 rounded-xl transition text-sm shadow-md shadow-emerald-600/20">
+                Đăng Nhập
+            </button>
+        </form>
+
+        <form id="forgot-password-form" novalidate class="hidden space-y-4">
+            <p class="text-sm text-gray-600">Nhập email đã đăng ký. Nếu tài khoản tồn tại, chúng tôi sẽ gửi liên kết đặt lại mật khẩu.</p>
+            <div id="forgot-password-feedback" class="hidden rounded-xl border px-4 py-3 text-sm font-medium" role="status" aria-live="polite"></div>
+            <div>
+                <label class="mb-1 block text-sm font-medium text-gray-700" for="forgot-password-email">Email</label>
+                <input id="forgot-password-email" type="email" autocomplete="email" maxlength="254" required class="w-full rounded-xl border border-gray-200 px-4 py-2 text-sm focus:border-emerald-500 focus:outline-none">
+            </div>
+            <button id="forgot-password-submit" type="submit" class="w-full rounded-xl bg-emerald-600 py-2.5 text-sm font-medium text-white shadow-md transition hover:bg-emerald-700">
+                Gửi liên kết đặt lại
+            </button>
+            <button id="back-to-login-from-forgot" type="button" class="w-full text-sm font-semibold text-emerald-600 hover:underline">
+                Quay lại đăng nhập
+            </button>
+        </form>
+
+        <form id="reset-password-form" novalidate class="hidden space-y-4">
+            <p class="text-sm text-gray-600">Đặt mật khẩu mới. Liên kết chỉ dùng được một lần và hết hạn sau 15 phút.</p>
+            <div id="reset-password-feedback" class="hidden rounded-xl border px-4 py-3 text-sm font-medium" role="status" aria-live="polite"></div>
+            <div>
+                <label class="mb-1 block text-sm font-medium text-gray-700" for="reset-password">Mật khẩu mới</label>
+                <input id="reset-password" type="password" autocomplete="new-password" minlength="8" maxlength="128" required class="w-full rounded-xl border border-gray-200 px-4 py-2 text-sm focus:border-emerald-500 focus:outline-none">
+            </div>
+            <div>
+                <label class="mb-1 block text-sm font-medium text-gray-700" for="reset-password-confirm">Nhập lại mật khẩu mới</label>
+                <input id="reset-password-confirm" type="password" autocomplete="new-password" minlength="8" maxlength="128" required class="w-full rounded-xl border border-gray-200 px-4 py-2 text-sm focus:border-emerald-500 focus:outline-none">
+            </div>
+            <button id="reset-password-submit" type="submit" class="w-full rounded-xl bg-emerald-600 py-2.5 text-sm font-medium text-white shadow-md transition hover:bg-emerald-700">
+                Lưu mật khẩu mới
+            </button>
+            <button id="back-to-login-from-reset" type="button" class="w-full text-sm font-semibold text-emerald-600 hover:underline">
+                Quay lại đăng nhập
+            </button>
+        </form>
+
+        <!-- Nút chuyển đổi qua lại giữa Đăng nhập và Đăng ký -->
+        <div id="auth-mode-toggle" class="text-center mt-6 text-sm text-gray-500">
+            <span id="toggle-text">Chưa có tài khoản?</span>
+            <button onclick="toggleMode()" id="toggle-btn" class="text-emerald-600 font-semibold ml-1 hover:underline">Đăng ký ngay</button>
+        </div>
+        
+        <div class="text-center mt-4">
+            <a href="index.html" class="text-xs text-gray-400 hover:text-gray-600"><i class="fa-solid fa-arrow-left mr-1"></i> Quay lại trang chủ</a>
+        </div>
+    </div>
+
+    <script src="js/notifications.js?v=20261202-inline-notifications"></script>
+    <script>
+        let isLoginMode = true;
+        let resetToken = '';
+
+        function clearAuthMessage() {
+            const feedback = document.getElementById('auth-feedback');
+            feedback.textContent = '';
+            feedback.className = 'hidden rounded-xl border px-4 py-3 text-sm font-medium';
+        }
+
+        function clearAuthFieldError(field) {
+            const input = document.getElementById(field);
+            const error = document.getElementById(`${field}-error`);
+            input.classList.remove('border-rose-500', 'focus:border-rose-500');
+            input.setAttribute('aria-invalid', 'false');
+            error.textContent = '';
+            error.classList.add('hidden');
+        }
+
+        function clearAuthFeedback() {
+            clearAuthMessage();
+            ['name', 'username', 'email', 'password'].forEach(clearAuthFieldError);
+        }
+
+        function clearLoginCredentials() {
+            if (!isLoginMode) return;
+            const usernameInput = document.getElementById('username');
+            const passwordInput = document.getElementById('password');
+            usernameInput.value = '';
+            passwordInput.value = '';
+            usernameInput.readOnly = true;
+            passwordInput.readOnly = true;
+        }
+
+        function showAuthFeedback(message, type = 'error') {
+            const feedback = document.getElementById('auth-feedback');
+            feedback.textContent = message;
+            feedback.className = `rounded-xl border px-4 py-3 text-sm font-medium ${
+                type === 'success'
+                    ? 'border-emerald-200 bg-emerald-50 text-emerald-800'
+                    : 'border-rose-200 bg-rose-50 text-rose-700'
+            }`;
+            feedback.setAttribute('role', type === 'error' ? 'alert' : 'status');
+            feedback.setAttribute('aria-live', type === 'error' ? 'assertive' : 'polite');
+        }
+
+        function showAuthFieldError(field, message) {
+            const input = document.getElementById(field);
+            const error = document.getElementById(`${field}-error`);
+            input.classList.add('border-rose-500', 'focus:border-rose-500');
+            input.setAttribute('aria-invalid', 'true');
+            error.textContent = message;
+            error.classList.remove('hidden');
+            input.focus();
+        }
+
+        function showPasswordRecoveryFeedback(elementId, message, type = 'error') {
+            const feedback = document.getElementById(elementId);
+            feedback.textContent = message;
+            feedback.className = `rounded-xl border px-4 py-3 text-sm font-medium ${
+                type === 'success'
+                    ? 'border-emerald-200 bg-emerald-50 text-emerald-800'
+                    : 'border-rose-200 bg-rose-50 text-rose-700'
+            }`;
+            feedback.setAttribute('role', type === 'error' ? 'alert' : 'status');
+        }
+
+        function clearPasswordRecoveryFeedback(elementId) {
+            const feedback = document.getElementById(elementId);
+            feedback.textContent = '';
+            feedback.className = 'hidden rounded-xl border px-4 py-3 text-sm font-medium';
+        }
+
+        function returnToLoginForm() {
+            document.getElementById('forgot-password-form').reset();
+            clearPasswordRecoveryFeedback('forgot-password-feedback');
+            document.getElementById('forgot-password-form').classList.add('hidden');
+            document.getElementById('reset-password-form').classList.add('hidden');
+            document.getElementById('auth-form').classList.remove('hidden');
+            document.getElementById('auth-mode-toggle').classList.remove('hidden');
+            document.getElementById('forgot-password-link').classList.remove('hidden');
+            document.getElementById('form-title').textContent = 'Đăng Nhập';
+            document.getElementById('password').minLength = 1;
+            document.getElementById('username').focus();
+        }
+
+        // Tự động nhận diện chế độ nếu bấm từ trang chủ
+        const urlParams = new URLSearchParams(window.location.search);
+        if (urlParams.get('mode') === 'reset') {
+            resetToken = urlParams.get('token') || '';
+            document.getElementById('auth-form').classList.add('hidden');
+            document.getElementById('forgot-password-link').classList.add('hidden');
+            document.getElementById('auth-mode-toggle').classList.add('hidden');
+            document.getElementById('reset-password-form').classList.remove('hidden');
+            document.getElementById('form-title').textContent = 'Đặt Lại Mật Khẩu';
+            if (!/^[a-f0-9]{64}$/i.test(resetToken)) {
+                showPasswordRecoveryFeedback(
+                    'reset-password-feedback',
+                    'Liên kết đặt lại mật khẩu không hợp lệ hoặc đã hết hạn.'
+                );
+                document.getElementById('reset-password-submit').disabled = true;
+            } else {
+                document.getElementById('reset-password').focus();
+            }
+        } else if (urlParams.get('mode') === 'register') {
+            toggleMode();
+        } else {
+            document.getElementById('password').minLength = 1;
+            document.getElementById('forgot-password-link').classList.remove('hidden');
+        }
+        clearLoginCredentials();
+        window.addEventListener('pageshow', clearLoginCredentials);
+
+        function toggleMode() {
+            isLoginMode = !isLoginMode;
+            const title = document.getElementById('form-title');
+            const submitBtn = document.getElementById('submit-btn');
+            const toggleText = document.getElementById('toggle-text');
+            const toggleBtn = document.getElementById('toggle-btn');
+            const nameField = document.getElementById('name-field');
+            const nameInput = document.getElementById('name');
+            const emailField = document.getElementById('email-field');
+            const emailInput = document.getElementById('email');
+            const passwordInput = document.getElementById('password');
+            const usernameInput = document.getElementById('username');
+            clearAuthFeedback();
+            usernameInput.value = '';
+            passwordInput.value = '';
+
+            if (isLoginMode) {
+                title.innerText = "Đăng Nhập";
+                submitBtn.innerText = "Đăng Nhập";
+                toggleText.innerText = "Chưa có tài khoản?";
+                toggleBtn.innerText = "Đăng ký ngay";
+                nameField.classList.add('hidden');
+                nameInput.required = false;
+                emailField.classList.add('hidden');
+                emailInput.required = false;
+                usernameInput.autocomplete = 'off';
+                passwordInput.autocomplete = 'off';
+                usernameInput.readOnly = true;
+                passwordInput.readOnly = true;
+                passwordInput.minLength = 1;
+            } else {
+                title.innerText = "Đăng Ký Tài Khoản";
+                submitBtn.innerText = "Đăng Ký";
+                toggleText.innerText = "Đã có tài khoản?";
+                toggleBtn.innerText = "Đăng nhập";
+                nameField.classList.remove('hidden');
+                nameInput.required = true;
+                emailField.classList.remove('hidden');
+                emailInput.required = true;
+                usernameInput.autocomplete = 'username';
+                passwordInput.autocomplete = 'new-password';
+                usernameInput.readOnly = false;
+                passwordInput.readOnly = false;
+                passwordInput.minLength = 8;
+            }
+            document.getElementById('forgot-password-link').classList.toggle('hidden', !isLoginMode);
+        }
+
+        document.getElementById('show-forgot-password').addEventListener('click', () => {
+            document.getElementById('auth-form').classList.add('hidden');
+            document.getElementById('forgot-password-link').classList.add('hidden');
+            document.getElementById('auth-mode-toggle').classList.add('hidden');
+            document.getElementById('forgot-password-form').classList.remove('hidden');
+            document.getElementById('form-title').textContent = 'Quên Mật Khẩu';
+            document.getElementById('forgot-password-email').focus();
+        });
+
+        document.getElementById('back-to-login-from-forgot').addEventListener('click', returnToLoginForm);
+        document.getElementById('back-to-login-from-reset').addEventListener('click', () => {
+            window.location.href = 'auth.html';
+        });
+
+        document.getElementById('forgot-password-form').addEventListener('submit', async event => {
+            event.preventDefault();
+            const email = document.getElementById('forgot-password-email').value.trim().toLowerCase();
+            const button = document.getElementById('forgot-password-submit');
+            if (email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+                showPasswordRecoveryFeedback('forgot-password-feedback', 'Vui lòng nhập địa chỉ email hợp lệ.');
+                return;
+            }
+
+            button.disabled = true;
+            button.textContent = 'Đang gửi...';
+            try {
+                const response = await fetch('http://localhost:5004/api/forgot-password', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email })
+                });
+                const result = await response.json().catch(() => ({}));
+                if (!response.ok) throw new Error(result.message || 'Không thể gửi yêu cầu đặt lại mật khẩu.');
+                showPasswordRecoveryFeedback('forgot-password-feedback', result.message, 'success');
+            } catch (error) {
+                console.error('Không thể gửi yêu cầu quên mật khẩu:', error);
+                showPasswordRecoveryFeedback(
+                    'forgot-password-feedback',
+                    error.message || 'Không thể kết nối máy chủ. Vui lòng thử lại.'
+                );
+            } finally {
+                button.disabled = false;
+                button.textContent = 'Gửi liên kết đặt lại';
+            }
+        });
+
+        document.getElementById('reset-password-form').addEventListener('submit', async event => {
+            event.preventDefault();
+            const password = document.getElementById('reset-password').value;
+            const confirmation = document.getElementById('reset-password-confirm').value;
+            const button = document.getElementById('reset-password-submit');
+            clearPasswordRecoveryFeedback('reset-password-feedback');
+            if (password.length < 8 || password.length > 128) {
+                showPasswordRecoveryFeedback('reset-password-feedback', 'Mật khẩu mới phải có từ 8 đến 128 ký tự.');
+                return;
+            }
+            if (password !== confirmation) {
+                showPasswordRecoveryFeedback('reset-password-feedback', 'Mật khẩu nhập lại không khớp.');
+                return;
+            }
+            if (!/^[a-f0-9]{64}$/i.test(resetToken)) {
+                showPasswordRecoveryFeedback('reset-password-feedback', 'Liên kết đặt lại mật khẩu không hợp lệ hoặc đã hết hạn.');
+                return;
+            }
+
+            button.disabled = true;
+            button.textContent = 'Đang cập nhật...';
+            try {
+                const response = await fetch('http://localhost:5004/api/reset-password', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ token: resetToken, password })
+                });
+                const result = await response.json().catch(() => ({}));
+                if (!response.ok) throw new Error(result.message || 'Không thể đặt lại mật khẩu.');
+                if (result.data && result.data.userId) {
+                    localStorage.setItem(
+                        `travelai-password-reset-complete:${result.data.userId}`,
+                        String(Date.now())
+                    );
+                }
+                document.getElementById('reset-password-form').reset();
+                showPasswordRecoveryFeedback('reset-password-feedback', result.message, 'success');
+                setTimeout(() => {
+                    window.location.href = 'auth.html';
+                }, 1500);
+            } catch (error) {
+                console.error('Không thể đặt lại mật khẩu:', error);
+                showPasswordRecoveryFeedback(
+                    'reset-password-feedback',
+                    error.message || 'Không thể kết nối máy chủ. Vui lòng thử lại.'
+                );
+            } finally {
+                button.disabled = false;
+                button.textContent = 'Lưu mật khẩu mới';
+            }
+        });
+
+        ['username', 'password'].forEach(field => {
+            document.getElementById(field).addEventListener('focus', event => {
+                if (isLoginMode) event.currentTarget.readOnly = false;
+            });
+        });
+
+        ['name', 'username', 'email', 'password'].forEach(field => {
+            document.getElementById(field).addEventListener('input', () => {
+                clearAuthFieldError(field);
+                clearAuthMessage();
+            });
+        });
+
+        // Xử lý submit gửi dữ liệu lên Backend
+        document.getElementById('auth-form').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            const name = document.getElementById('name').value.trim();
+            const username = document.getElementById('username').value.trim().toLowerCase();
+            const email = document.getElementById('email').value.trim().toLowerCase();
+            const password = document.getElementById('password').value;
+
+            if (!/^[a-z0-9._-]{3,30}$/.test(username)) {
+                showAuthFieldError('username', 'Tên đăng nhập cần từ 3 đến 30 ký tự, chỉ gồm chữ không dấu, số, dấu chấm, gạch dưới hoặc gạch ngang.');
+                return;
+            }
+            if (!password || (!isLoginMode && password.length < 8)) {
+                showAuthFieldError('password', isLoginMode ? 'Vui lòng nhập mật khẩu.' : 'Mật khẩu phải có ít nhất 8 ký tự.');
+                return;
+            }
+            if (!isLoginMode && (name.length < 2 || name.length > 100)) {
+                showAuthFieldError('name', 'Họ và tên cần có từ 2 đến 100 ký tự.');
+                return;
+            }
+            if (!isLoginMode && (email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))) {
+                showAuthFieldError('email', 'Vui lòng nhập địa chỉ email hợp lệ.');
+                return;
+            }
+
+            const endpoint = isLoginMode ? 'http://localhost:5004/api/login' : 'http://localhost:5004/api/register';
+
+            try {
+                const response = await fetch(endpoint, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(isLoginMode
+                        ? { username, password }
+                        : { name, username, email, password })
+                });
+
+                const data = await response.json().catch(() => ({}));
+                
+                if (response.ok) {
+                    if (isLoginMode) {
+                        if (!data.user || !data.token) {
+                            showAuthFeedback('Máy chủ không trả về phiên đăng nhập hợp lệ.', 'error');
+                            return;
+                        }
+                        sessionStorage.removeItem('travelai-pending-notification');
+                        localStorage.setItem('user', JSON.stringify(data.user));
+                        sessionStorage.setItem('travelai-auth-token', data.token);
+                        window.location.href = 'index.html';
+                    } else {
+                        toggleMode();
+                        document.getElementById('password').value = '';
+                        showAuthFeedback('Đăng ký thành công. Hãy đăng nhập bằng tên đăng nhập vừa tạo.', 'success');
+                    }
+                } else {
+                    const validationField = !isLoginMode && response.status < 500
+                        ? [
+                            ['username', /tên đăng nhập/i],
+                            ['email', /email/i],
+                            ['password', /mật khẩu/i],
+                            ['name', /họ\s*(?:và\s*)?tên/i]
+                        ].find(([, pattern]) => pattern.test(data.message || ''))?.[0]
+                        : null;
+                    if (validationField) {
+                        showAuthFieldError(validationField, data.message);
+                    } else {
+                        showAuthFeedback(data.message || 'Không thể xác thực tài khoản. Vui lòng kiểm tra các thông tin đã nhập.', 'error');
+                    }
+                }
+            } catch (error) {
+                console.error('Lỗi gửi yêu cầu xác thực:', error);
+                showAuthFeedback('Không thể kết nối máy chủ. Hãy kiểm tra backend đang chạy rồi thử lại.', 'error');
+            }
+        });
+    </script>
+</body>
+</html>

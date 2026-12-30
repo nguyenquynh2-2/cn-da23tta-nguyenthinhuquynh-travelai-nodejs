@@ -1,0 +1,107 @@
+.leaflet-div-icon.route-marker-container {
+            background: transparent;
+            border: 0;
+        }
+        .route-marker-badge {
+            display: flex;
+            width: 36px;
+            height: 36px;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid white;
+            border-radius: 9999px;
+            color: white;
+            font-size: 12px;
+            font-weight: 800;
+            box-shadow: 0 2px 6px #0f172a66;
+        }
+        .route-marker-start {
+            background: #059669;
+        }
+        .route-marker-stop {
+            background: #dc2626;
+        }
+        .leaflet-tooltip.map-place-label {
+            padding: 4px 8px;
+            border: 1px solid #fecaca;
+            border-radius: 9999px;
+            background: #ffffff;
+            box-shadow: 0 2px 8px #0f172a33;
+            color: #b91c1c;
+            font-size: 14px;
+            font-weight: 700;
+        }
+        .leaflet-tooltip.map-place-label::before {
+            display: none;
+        }
+
+        .leaflet-control-layers {
+            border: 1px solid #d1d5db !important;
+            border-radius: 0.75rem !important;
+            box-shadow: 0 2px 8px #0f172a26 !important;
+        }
+        .leaflet-control-layers-expanded {
+            padding: 0.65rem 0.8rem !important;
+            color: #334155;
+            font-size: 0.75rem;
+        }
+        .map-day-panel details > summary {
+            list-style: none;
+        }
+        .map-day-panel details > summary::-webkit-details-marker {
+            display: none;
+        }
+        .map-day-panel details[open] .map-day-chevron {
+            transform: rotate(180deg);
+        }
+        #map-viewport:fullscreen {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            padding: 1rem;
+            background: #ecfdf5;
+        }
+        #map-viewport:fullscreen #map {
+            flex: 1 1 auto;
+            height: auto !important;
+            min-height: 0 !important;
+        }
+        #map-viewport:fullscreen #map-fullscreen-button {
+            top: 1.5rem;
+            right: 4.5rem;
+        }
+        #map-viewport:fullscreen .map-legend {
+            margin-top: 0;
+        }
+
+        #itinerary-feedback:not(.hidden) {
+                    display: flex;
+                    align-items: flex-start;
+                    justify-content: center;
+                    gap: 0.5rem;
+                    padding: 0.75rem 1rem;
+                    border: 1px solid transparent;
+                    border-radius: 1rem;
+                    text-align: left;
+                }
+                #itinerary-feedback:not(.hidden)::before {
+                    width: 0.5rem;
+                    height: 0.5rem;
+                    margin-top: 0.25rem;
+                    flex: 0 0 auto;
+                    border-radius: 9999px;
+                    background: currentColor;
+                    content: "";
+                }
+                #itinerary-feedback.text-rose-600 {
+                    border-color: #fecdd3;
+                    background: #fff1f2;
+                }
+                #itinerary-feedback.text-amber-700 {
+                    border-color: #fde68a;
+                    background: #fffbeb;
+                }
+                #itinerary-feedback.text-emerald-700 {
+                    border-color: #a7f3d0;
+                    background: #ecfdf5;
+                }
